@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Palette. A single teal-blue carries the brand and tints both the page and the
+  cards, so the two surfaces read as one material rather than white paper with
+  floating boxes. Amber is reserved for "look here" moments. Every surface is a
+  variable, so the dark and light themes stay honest siblings rather than one
+  being a rushed inversion of the other.
+*/
+
+:root {
+  /* light */
+  --canvas: 192 44% 92%;
+  --surface: 190 46% 97%;
+  --elevated: 192 38% 88%;
+  --line: 192 26% 81%;
+  --ink: 200 45% 13%;
+  --muted: 199 20% 34%;
+  --faint: 199 16% 47%;
+
+  --brand: 192 76% 32%;
+  --brand-soft: 190 55% 91%;
+  --on-brand: 0 0% 100%;
+  --accent: 22 80% 44%;
+
+  --ok: 152 46% 30%;
+  --warn: 38 88% 38%;
+  --danger: 356 66% 46%;
+
+  --rail: 196 46% 13%;
+  --shadow: 201 45% 18%;
+}
+
+.dark {
+  --canvas: 198 42% 8%;
+  --surface: 198 36% 11%;
+  --elevated: 198 30% 15%;
+  --line: 198 24% 23%;
+  --ink: 190 26% 96%;
+  --muted: 196 16% 70%;
+  --faint: 196 13% 54%;
+
+  --brand: 188 74% 52%;
+  --brand-soft: 194 40% 19%;
+  --on-brand: 198 46% 9%;
+  --accent: 24 88% 62%;
+
+  --ok: 150 42% 54%;
+  --warn: 42 90% 60%;
+  --danger: 356 78% 66%;
+
+  --rail: 198 44% 6%;
+}
+
+* {
+  border-color: hsl(var(--line));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: hsl(var(--canvas));
+  color: hsl(var(--ink));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* thin, theme-aware scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--line));
+  border-radius: 999px;
+  border: 2px solid hsl(var(--canvas));
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs font-medium;
+  }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-onbrand hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-ink hover:bg-elevated;
+  }
+  .btn-soft {
+    @apply btn border border-line bg-elevated text-ink hover:border-brand;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-canvas px-3 py-2 text-sm text-ink outline-none
+      placeholder:text-faint focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-faint;
+  }
+  .link {
+    @apply text-brand underline-offset-2 hover:underline;
+  }
+}
+
+/* long-form report typography */
+.prose-invert-none h2 {
+  @apply mt-6 mb-2 text-base font-semibold text-ink;
+}
+.prose-invert-none p {
+  @apply mb-3 text-sm leading-relaxed text-muted;
+}
